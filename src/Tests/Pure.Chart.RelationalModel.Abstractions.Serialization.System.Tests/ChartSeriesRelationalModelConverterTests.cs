@@ -39,6 +39,7 @@ public sealed record ChartSeriesRelationalModelConverterTests
         RandomString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         RandomString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         RandomString lineType = new RandomString(new Char('a'), new Char('z'));
+        RandomString color = new RandomString(new Char('a'), new Char('z'));
 
         IChartSeriesRelationalModel series = new FakeChartSeriesRelationalModel(
             id,
@@ -46,7 +47,8 @@ public sealed record ChartSeriesRelationalModelConverterTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         string serialized = JsonSerializer.Serialize(series, _options);
@@ -59,7 +61,8 @@ public sealed record ChartSeriesRelationalModelConverterTests
               "Legend": "{{legend.TextValue}}",
               "XAxisSource": "{{xAxisSource.TextValue}}",
               "YAxisSource": "{{yAxisSource.TextValue}}",
-              "LineType": "{{lineType.TextValue}}"
+              "LineType": "{{lineType.TextValue}}",
+              "Color": "{{color.TextValue}}"
             }
             """,
             serialized
@@ -75,6 +78,7 @@ public sealed record ChartSeriesRelationalModelConverterTests
         RandomString xAxisSource = new RandomString(new Char('a'), new Char('z'));
         RandomString yAxisSource = new RandomString(new Char('a'), new Char('z'));
         RandomString lineType = new RandomString(new Char('a'), new Char('z'));
+        RandomString color = new RandomString(new Char('a'), new Char('z'));
 
         IChartSeriesRelationalModel expected = new FakeChartSeriesRelationalModel(
             id,
@@ -82,7 +86,8 @@ public sealed record ChartSeriesRelationalModelConverterTests
             legend,
             xAxisSource,
             yAxisSource,
-            lineType
+            lineType,
+            color
         );
 
         string input = $$"""
@@ -92,7 +97,8 @@ public sealed record ChartSeriesRelationalModelConverterTests
               "Legend": "{{legend.TextValue}}",
               "XAxisSource": "{{xAxisSource.TextValue}}",
               "YAxisSource": "{{yAxisSource.TextValue}}",
-              "LineType": "{{lineType.TextValue}}"
+              "LineType": "{{lineType.TextValue}}",
+              "Color": "{{color.TextValue}}"
             }
             """;
 
@@ -105,6 +111,7 @@ public sealed record ChartSeriesRelationalModelConverterTests
             )
         );
         Assert.Equal(lineType.TextValue, deserialized.LineType.TextValue);
+        Assert.Equal(color.TextValue, deserialized.Color.TextValue);
     }
 
     [Fact]
@@ -113,6 +120,7 @@ public sealed record ChartSeriesRelationalModelConverterTests
         IChartSeriesRelationalModel series = new FakeChartSeriesRelationalModel(
             new Guid(),
             new Guid(),
+            new RandomString(new Char('a'), new Char('z')),
             new RandomString(new Char('a'), new Char('z')),
             new RandomString(new Char('a'), new Char('z')),
             new RandomString(new Char('a'), new Char('z')),
@@ -131,5 +139,6 @@ public sealed record ChartSeriesRelationalModelConverterTests
             )
         );
         Assert.Equal(series.LineType.TextValue, deserialized.LineType.TextValue);
+        Assert.Equal(series.Color.TextValue, deserialized.Color.TextValue);
     }
 }
