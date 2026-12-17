@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.3.0.0] — 2026-12-17
+
+### Changed
+
+- **`ChartSeriesRelationalModelConverter`** now reads and writes a
+  `"Color"` property (a hex `#RRGGBB` string), after `"LineType"`, for
+  `IChartSeriesRelationalModel` values.
+- Updated to `Pure.Chart.RelationalModel.Abstractions` 0.1.0-preview.8.0.0,
+  where `IChartSeriesRelationalModel` gained `Color`.
+- The README usage example now registers the primitive converters that the
+  chart converters rely on.
+
 ## [0.1.0-preview.2.1.0] — 2026-11-11
 
 ### Added
