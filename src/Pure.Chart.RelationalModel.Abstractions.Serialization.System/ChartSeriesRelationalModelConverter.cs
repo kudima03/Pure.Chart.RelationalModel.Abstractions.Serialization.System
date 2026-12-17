@@ -14,7 +14,8 @@ internal sealed record ChartSeriesRelationalModelJsonModel : IChartSeriesRelatio
             model.Legend,
             model.XAxisSource,
             model.YAxisSource,
-            model.LineType
+            model.LineType,
+            model.Color
         )
     { }
 
@@ -25,7 +26,8 @@ internal sealed record ChartSeriesRelationalModelJsonModel : IChartSeriesRelatio
         IString legend,
         IString xAxisSource,
         IString yAxisSource,
-        IString lineType
+        IString lineType,
+        IString color
     )
     {
         Id = id;
@@ -34,6 +36,7 @@ internal sealed record ChartSeriesRelationalModelJsonModel : IChartSeriesRelatio
         XAxisSource = xAxisSource;
         YAxisSource = yAxisSource;
         LineType = lineType;
+        Color = color;
     }
 
     public IGuid Id { get; }
@@ -47,6 +50,8 @@ internal sealed record ChartSeriesRelationalModelJsonModel : IChartSeriesRelatio
     public IString YAxisSource { get; }
 
     public IString LineType { get; }
+
+    public IString Color { get; }
 }
 
 public sealed class ChartSeriesRelationalModelConverter

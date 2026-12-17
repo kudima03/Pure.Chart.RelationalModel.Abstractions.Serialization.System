@@ -11,7 +11,8 @@ internal sealed record FakeChartSeriesRelationalModel : IChartSeriesRelationalMo
         IString legend,
         IString xAxisSource,
         IString yAxisSource,
-        IString lineType
+        IString lineType,
+        IString color
     )
     {
         Id = id;
@@ -20,6 +21,7 @@ internal sealed record FakeChartSeriesRelationalModel : IChartSeriesRelationalMo
         XAxisSource = xAxisSource;
         YAxisSource = yAxisSource;
         LineType = lineType;
+        Color = color;
     }
 
     public IGuid Id { get; }
@@ -33,4 +35,6 @@ internal sealed record FakeChartSeriesRelationalModel : IChartSeriesRelationalMo
     public IString YAxisSource { get; }
 
     public IString LineType { get; }
+
+    public IString Color { get; }
 }
