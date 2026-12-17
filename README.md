@@ -30,6 +30,8 @@
 
 - [`Pure.Chart.RelationalModel.Abstractions`](https://github.com/kudima03/Pure.Chart.RelationalModel.Abstractions/tree/0.1.0-preview.7.1.0) — read-only interfaces for chart, axis, series, and chart-type relational models
 
+This package does **not** reference a converter for `IGuid` and `IString`, the types of the chart ids, titles and similar properties. Those converters come from [`Pure.Primitives.Abstractions.Serialization.System`](https://github.com/kudima03/Pure.Primitives.Abstractions.Serialization.System) (`PrimitiveConverters`), which you install and register yourself (see [Installation](#installation) and [Usage](#usage)).
+
 ## Target Frameworks
 
 - .NET 7
@@ -42,18 +44,34 @@
 
 ```
 dotnet add package Pure.Chart.RelationalModel.Abstractions.Serialization.System
+dotnet add package Pure.Primitives.Abstractions.Serialization.System --version 0.1.0-preview.0.2.0
 ```
+
+`Pure.Primitives.Abstractions.Serialization.System` provides `PrimitiveConverters`, which write an `IGuid` as a GUID string and an `IString` as a JSON string. Without them, `IGuid` values are written as `{"GuidValue":"..."}` objects and `IString` values as arrays of `{"CharValue":"x"}` objects, and reading the JSON back throws `NotSupportedException`.
 
 ## Usage
 
 ```csharp
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Pure.Chart.RelationalModel.Abstractions;
+using Pure.Chart.RelationalModel.Abstractions.Serialization.System;
+using Pure.Primitives.Abstractions.Serialization.System;
+
 JsonSerializerOptions options = new JsonSerializerOptions();
+
+// IGuid and IString converters; register them in addition to the chart converters.
+foreach (JsonConverter converter in new PrimitiveConverters())
+{
+    options.Converters.Add(converter);
+}
 
 foreach (JsonConverter converter in new ChartRelationalModelAbstractionsConverters())
 {
     options.Converters.Add(converter);
 }
 
+// chart is any IChartRelationalModel
 string json = JsonSerializer.Serialize(chart, options);
 IChartRelationalModel deserialized = JsonSerializer.Deserialize<IChartRelationalModel>(json, options)!;
 ```
